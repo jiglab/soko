@@ -130,6 +130,10 @@
     shop("lampshop", 46.2, -6.47, -E, 6.9, 1.18, 4.0, { edge: true, folk: [[-1.2, -2.0, 0.2, "browse"]] }), shop("juicebar", 46.2, 14.69, -E, 7.56, 0.92, 4.1, { edge: true, folk: [[-1.4, -1.8, 0.1, "browse"], [-0.3, -2.0, -0.3, "stand"]] }),
     shop("silversmith", 47.0, -49.9, -E, 6.6, 1.82, 4.6, { edge: true, folk: [[1.0, -2.6, 0.2, "browse"]] }), shop("drummaker", -41.13, 44.44, 2.6093, 7.4, 1.48, 4.5, { edge: true, folk: [[-0.9, -2.5, 0.3, "browse", true], [1.6, -2.3, -0.2, "stand"]] }),
 
+    // The travel agent closes the west end of the station yard: the first thing whoever gets off the train looks at. Its three cases on the front hold a market poster each
+    // (the places are in the studio's 009-soko-shopfronts).
+    shop("travelagent", -25.2, -51.9, E, 7.3, 0.72, 4.5, { edge: true, home: 4, solid: [[0, 1.89, 3.65, 2.61], [3.5, -1.02, 0.48, 0.4]], folk: [[-2.55, -1.2, 0.1, "browse"]] }),
+
     // Cashews behind the night cinema, toys on the corner where the road leaves for the town, with plates and pots across from them; perfume across the third cut corner; the post office and the blankets stand up on the coffee terrace, behind the
     // co-operative; the sign painter has his back to its bare wall, with the water kiosk beside him. Newspapers are sold at the information centre, against its bare brick: by the minibuses they hid the carpenter's and the electrics shop.
     shop("cashewshop", 8.77, -43.4, 0, 7.52, 1.92, 4.5, { edge: true, folk: [[-1.9, -2.5, 0.2, "browse"]] }), shop("toyshop", 36.4, -43.0, 0, 7.66, 1.94, 4.39, { edge: true, folk: [[-0.6, -2.7, 0.1, "browse", true], [0.6, -2.8, -0.3, "stand", true]] }),
@@ -297,15 +301,15 @@
   const OUTSIDE = {
     walks: [
       { many: 10, side: [0.2, 0.6], pts: [[50.4, 26.5], [50.5, 34], [50.1, 40.5], [48, 43.2], [45.9, 43.6], [39.0, 49.0], [36.6, 51.6], [28, 52.2], [10, 53.2], [10, 54.4], [28, 53.0], [36.6, 52.7], [39.4, 50.5], [46.4, 44.9], [48.8, 43.6], [50.6, 40.8], [51.0, 34], [50.9, 26.5]] },
-      { many: 5, side: [0.02, 0.08], pts: [[-41.5, -57.5], [-27.2, -57.5], [-26.6, -51.8], [-28.9, -51.9], [-29.2, -56.85], [-41.5, -56.9]] },
+      { many: 5, side: [0.02, 0.08], pts: [[-41.5, -56.9], [-30.2, -56.9], [-29.7, -56.6], [-30.2, -56.3], [-41.5, -56.3]] },
       { many: 11, side: [0.45, 0.1], road: true, pts: [[28, -49], [28.3, -54], [28.5, -65.5], [28.5, -68], [30.6, -70.8], [33.2, -73.8], [47.5, -85.3], [50.6, -100], [49.4, -100.3], [46.3, -86.6], [31.6, -75], [27, -69.6], [26.4, -68], [26.4, -65.5], [26.4, -54], [26.7, -49]] },
       { many: 5, side: [0.15, 0.4], pts: [[49, -56.6], [52.9, -55.2], [53.9, -50], [53.3, -44], [52.4, -38], [52.2, -20.6], [51.8, -22], [51.6, -38], [52.5, -44.4], [52.9, -50], [52.3, -54.4], [48.6, -56.1]] },
       { many: 4, side: [0.05, 0.25], pts: [[-51.6, -47.4], [-51.3, -31], [-52.3, -28.6], [-54, -26.4], [-53.8, -10], [-66, -10.1], [-66.4, -12], [-66, -28], [-64, -28.2], [-64, -47.4]] },
       { many: 5, side: [0.05, 0.2], pts: [[-52.3, 2.2], [-52.1, 9], [-52.1, 17], [-52.3, 30.5], [-55, 36], [-55.2, 47], [-50, 52.5], [-44, 53.3], [-46, 51.5], [-52, 47], [-53.5, 37], [-54, 31.2], [-66, 30.4], [-66, 2.2]] },
       { many: 5, side: [0.05, 0.3], pts: [[52.1, 4.4], [51.9, -8], [52.2, -20.2], [64.8, -20.2], [64.8, 4.4], [52.4, 4.4], [51.6, 12], [51.4, 19.2], [51.9, 19.2], [52.1, 12], [52.5, 4.6]] }
     ],
-    pairs: [[42.1, 57.3, 42.9, 57.1], [47.0, 42.2, 47.7, 42.6], [-27.9, -50.4, -27.1, -50.1], [8.35, -48.5, 9.1, -48.3], [-50.2, -33.4, -49.9, -32.5]],
-    stand: [[51.4, 7.6, -1.9], [36.9, 50.6, -2.4], [22.4, -47.9, 0.3], [35.9, 50.3, 2.2, true], [-29.7, -54.9, 1.2, true], [-8.6, -65.0, 0.3], [2.3, -65.3, -0.2], [22.3, -67.9, 1.3], [48.0, 58.5, -2.4], [49.3, 54.5, 0.7], [58.7, 49.8, -1.2]],
+    pairs: [[42.1, 57.3, 42.9, 57.1], [47.0, 42.2, 47.7, 42.6], [-28.0, -56.7, -27.2, -56.6], [8.35, -48.5, 9.1, -48.3], [-50.2, -33.4, -49.9, -32.5]],
+    stand: [[51.4, 7.6, -1.9], [36.9, 50.6, -2.4], [22.4, -47.9, 0.3], [35.9, 50.3, 2.2, true], [-26.2, -57.0, 1.2, true], [-8.6, -65.0, 0.3], [2.3, -65.3, -0.2], [22.3, -67.9, 1.3], [48.0, 58.5, -2.4], [49.3, 54.5, 0.7], [58.7, 49.8, -1.2]],
     guard: [...SK.road.at(-0.9, 2.2), SK.road.YAW + 0.3], // by the boom; he stands inside
     platform: [[5.2, -55.2, 0.6]] // the passengers are in world-train.js
   };
@@ -333,7 +337,7 @@
   };
   const shape = (name, swap) => {
     const key = swap ? name + JSON.stringify(swap) : name; let s = shapes.get(key);
-    if (!s) { const pack = [PACK, SK.townModels, SK.cityModels].find(p => p.models[name]) || SK.eveningModels, m = pack.models[name]; if (!m) throw new Error(`no model called ${name}`); shapes.set(key, s = m.nodes.map(e => ({ name: e.name, home: e.home, g: unpack(pack, e, m.reach, swap) }))); SK.beasts?.legTops(name, s); }
+    if (!s) { const pack = [PACK, SK.townModels, SK.cityModels, SK.travelModels].find(p => p.models[name]) || SK.eveningModels, m = pack.models[name]; if (!m) throw new Error(`no model called ${name}`); shapes.set(key, s = m.nodes.map(e => ({ name: e.name, home: e.home, g: unpack(pack, e, m.reach, swap) }))); SK.beasts?.legTops(name, s); }
     return s;
   };
 

@@ -7,7 +7,7 @@
   "use strict";
   const SK = window.SK, { node, add, clamp, lerp, smooth, damp, turn, random, hex, mat4 } = SK.math, A = SK.arms, PI = Math.PI;
   // A child's height, a head below the traders he looks up to. The box and the tape deck of the copy were made for a 1.45 m one.
-  const TALL = 1.2, FIT = TALL / 1.45, SIZE = TALL / 11.3, HUB = 0.64, TYRE = 0.98 * SIZE, FLOATS = SK.kit.FLOATS, M = SK.mascot;
+  const TALL = 1.02, FIT = TALL / 1.45, SIZE = TALL / 11.3, HUB = 0.64, TYRE = 0.98 * SIZE, FLOATS = SK.kit.FLOATS, M = SK.mascot;
 
   // ---------- Matrices, written in place ----------
   const spin = (m, axis, degrees) => {
@@ -24,7 +24,9 @@
   const view = (Type, at, n) => { const b = bytes(); return new Type(b.buffer.slice(at, at + n * Type.BYTES_PER_ELEMENT)); };
   const ink = (() => { let n = 0; return () => 1 + (n = (n + 37) % 251); })();
   // One mesh of his as one drawable. `paint(tone, x, y, z)` says what colour a point is; without it, his own.
-  const COLOURS = M.tones.map(t => hex(t[1])), NAMES = M.tones.map(t => t[0]), FACE = /^(Coin|Symbol|Tongue|Screen)/, INKED = /^(Drawn line|Black)$/, GLARE = /glare$/, SHINES = { "Coin": -2, "Ear metal": -3 };   // his lines are drawn already; his reflections come from the light (js/ink.js)
+  // His coin is stronger here than in his own file (RICH), to hold its own among the market's colours.
+  const RICH = 1.3, rich = c => { const g = c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722; return c.map(v => clamp(g + (v - g) * RICH)); };
+  const COLOURS = M.tones.map(t => /^Coin/.test(t[0]) ? rich(hex(t[1])) : hex(t[1])), NAMES = M.tones.map(t => t[0]), FACE = /^(Coin|Symbol|Tongue|Screen)/, INKED = /^(Drawn line|Black)$/, GLARE = /glare$/, SHINES = { "Coin": -2, "Ear metal": -3 };   // his lines are drawn already; his reflections come from the light (js/ink.js)
   const build = (m, paint) => {
     const P = view(Int16Array, m.points, m.n * 3), N = view(Int8Array, m.normals, m.n * 3), T = view(Uint8Array, m.tones, m.n), I = view(Uint16Array, m.index, m.corners), W = m.middles && view(Int16Array, m.middles, m.n * 3), U = m.under && view(Uint8Array, m.under, m.n), d = new Float32Array(m.n * FLOATS), k = M.scale / 32767;
     const lo = [99, 99, 99], hi = [-99, -99, -99];
@@ -264,7 +266,7 @@
     const clear = (x, most) => x < 0 ? -most * Math.tanh(-x / most) : x;   // outward as far as it likes, inward only till it would touch his side
     const soft = (x, most) => most * Math.tanh(x / most);   // as far as `most`, and slowing down towards it
     const bot = {
-      node: root, headY: TALL * 0.72, rig: R, moves: MOVES, pitch, roll, arms,
+      node: root, headY: TALL * 0.72, size: SIZE, rig: R, moves: MOVES, pitch, roll, arms,
       // How fast he goes, and how much faster he is trying to go (or slower, below 0): he leans before he rolls.
       setMove(s, push = 0) { want = s || 0; drive = push; },
       wave() { const W = dig ? M.waves.phone : M.waves.standing; if ((dig === 0 || dig === way.done) && waveT >= (W.rows - 1) / W.fps) waveT = 0; }, nod() { nodT = 0.9; }, scan(on = true) { scanT = on === true ? 3.2 : on || 0; }, cheer() { happy = 2.2; },

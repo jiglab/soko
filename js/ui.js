@@ -916,7 +916,12 @@
     // ---- Journal ----
     let page = "notes";
     // Cards of different heights close up under one another, each in the column with room highest up. Measured again whenever the width or the letters change.
-    const closeUp = typeof ResizeObserver === "function" ? new ResizeObserver(all => { for (const box of new Set(all.map(e => e.target.closest(".cards")))) if (box) { box.classList.add("close"); for (const c of box.children) c.style.gridRowEnd = `span ${Math.ceil((c.offsetHeight + 20) / 2)}`; } }) : null;
+    const columns = sheet => { for (const box of sheet.querySelectorAll(".cards")) {
+      const n = Math.max(1, Math.floor((box.clientWidth + 20) / 350)); if (!box.clientWidth || box.cols?.length === n) continue;
+      const cards = box.all ??= [...box.children], cols = box.cols = Array.from({ length: n }, () => h("div.col")); box.classList.add("close"); box.replaceChildren(...cols);
+      for (const c of cards) cols.reduce((a, b) => b.offsetHeight < a.offsetHeight - 2 ? b : a).append(c); // the next card goes where there is most room, the left one first
+    } };
+    const closeUp = typeof ResizeObserver === "function" ? new ResizeObserver(all => requestAnimationFrame(() => { for (const e of all) columns(e.target); })) : null; // in the next picture: changing the page while it reports its sizes is an error
     const parts = v => (Array.isArray(v) ? v : [v]).filter(x => typeof x === "string" && x).map(x => h("p", null, x));
     const PAGES = {
       notes: { name: "Notes", make() {
@@ -963,7 +968,7 @@
       const tabs = Object.keys(PAGES).map(id => h("button.tab", { role: "tab", onclick: () => show(id) }, PAGES[id].name, id === "blocks" && (() => { const n = state.blocks().filter(b => b.state !== "cleared").length; return n > 0 && h("i", null, String(n)); })()));
       const fresh = () => { tabs[0].querySelector("i")?.remove(); if (state.newNotes) tabs[0].append(h("i", null, String(state.newNotes))); };
       let done = null; fresh();
-      const show = id => { if (sheet.firstChild) call("onPage", "notebook", null); page = id; tabs.forEach((t, i) => t.setAttribute("aria-selected", Object.keys(PAGES)[i] === id)); closeUp?.disconnect(); done?.(); sheet.replaceChildren(); add(sheet, PAGES[id].make()); done = id === "notes" ? reads(sheet, fresh) : null; for (const c of sheet.querySelectorAll(".cards > *")) closeUp?.observe(c); sheet.scrollTop = 0; };
+      const show = id => { if (sheet.firstChild) call("onPage", "notebook", null); page = id; tabs.forEach((t, i) => t.setAttribute("aria-selected", Object.keys(PAGES)[i] === id)); closeUp?.disconnect(); done?.(); sheet.replaceChildren(); add(sheet, PAGES[id].make()); done = id === "notes" ? reads(sheet, fresh) : null; columns(sheet); closeUp?.observe(sheet); sheet.scrollTop = 0; };
       openModal("notebook", "Journal", [h("header", null, h("h2", null, letters("Journal"))), h("div.tabs", { role: "tablist" }, tabs), sheet], { onclose() { done?.(); closeUp?.disconnect(); } });
       show(page);
     };

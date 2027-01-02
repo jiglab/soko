@@ -67,7 +67,7 @@
       table(39.6, -52.1, 0.3, [["plastic-chair", 20], ["plastic-chair-pink", 140], ["plastic-chair-mint", 255]]), table(42.9, -51.6, 1.1, [["plastic-chair-mint", 10], ["plastic-chair", 120], ["plastic-chair-pink", 235]]),
       { ...things(44.1, -56.1, 0.1, [["table-football"]], [0, 0, 0.72, 0.6]), folk: [[0, -0.95, 0, "stand", true], [0.05, 0.98, PI, "stand", true]] }, back("cable-reels", 39.75, 0.36, 0.36),
       // The west end: cold drinks and music by the fence.
-      things(-24.2, -52.2, E, [["ice-chest"]], [0, 0, 0.72, 0.35]), things(-24.2, -50.7, E + 0.2, [["loudspeaker"]], [0, 0, 0.28, 0.3]), things(-24.1, -53.6, E, [["drinks-crates"]], [0, 0, 0.5, 0.25]),
+      things(-24.75, -56.9, E, [["ice-chest"]], [0, 0, 0.72, 0.35]), things(-24.75, -47.55, E + 0.2, [["loudspeaker"]], [0, 0, 0.28, 0.3]), things(-24.8, -46.7, E, [["drinks-crates"]], [0, 0, 0.5, 0.25]),
       // At the foot of the platform: post and papers; the day's words at the ramp.
       things(0.3, -53.28, 0, [["letter-box"]], [0, 0, 0.26, 0.24]), things(-0.9, -53.2, 0, [["paper-rack"]], [0, 0, 0.36, 0.32]), things(18.3, -53.6, -0.5, [["board-today"]], [0, 0, 0.32, 0.26]),
       // Up on the platform.
@@ -89,13 +89,13 @@
       { ...things(-6.4, -48.15, PI, [["milk-tank"], ["milk-churns", -0.96, -0.12]], [0, 0, 0.66, 0.66], [-0.96, -0.12, 0.34, 0.34]), seller: [0.95, 0.1, "wrap"] },
       things(-5.15, -56.3, -E, [["carved-bed"]], [0, 0, 0.75, 0.67]), things(-5.15, -54.6, 0.1, [["cocoa-crate"], ["cocoa-crate", 0.06, -0.62, 0, 8]], [0, -0.3, 0.44, 0.6]),
       back("pipes", 32.85, 0.25, 0.2), things(35.5, -48.3, PI, [["paint-tins"]], [0, 0, 0.67, 0.1]),
-      things(-25.12, -52.0, E, [["blackboard-menu", 0, 0, 0.7]])
+      things(-25.12, -56.9, E, [["blackboard-menu", 0, 0, 0.7]])
     ];
   };
   // Two posts and a bar to hang goods on: place, turn, half its width, height.
   const RACKS = [[36.3, -56.5, 0.04, 1.45, 2.0, 0.6], [22.1, -49.4, E, 0.86, 1.76, 0.36], [42.7, -48.9, PI, 1.1, 2.12, 0.45]];
   // Fences where neither the shops nor the rails close the yard: place, turn, width, kind (see FENCES in world-ours.js).
-  const fences = [[-25.3, -49.1, E, 6.44, "boards"], [-25.3, -55.25, E, 5.9, "wire"], [-22.3, -58.1, 0, 6.0, "pole"], [-16.84, -58.1, 0, 4.8, "plank"], [47.0, -45.4, -E, 2.3, "wire"], [47.0, -55.6, -E, 5.2, "boards"]];
+  const fences = [[-25.3, -47.1, E, 2.46, "boards"], [-25.3, -56.82, E, 2.68, "wire"], [-22.3, -58.1, 0, 6.0, "pole"], [-16.84, -58.1, 0, 4.8, "plank"], [47.0, -45.4, -E, 2.3, "wire"], [47.0, -55.6, -E, 5.2, "boards"]];
   // The loops of those who shop here, on the yard's own ground.
   const walks = [
     { many: 9, side: [0.1, 0.5], pts: [[-22.6, -52.9], [-14, -53.4], [-5.6, -53.4], [-4.4, -52.1], [-0.4, -51.35], [5.2, -51.45], [8.4, -51.85], [16, -52.0], [22.5, -52.3], [24.2, -52.3], [24.3, -53.3], [22, -53.9], [18.8, -52.6], [14, -52.35], [9, -52.35], [5.9, -52.3], [4.6, -51.0], [-0.2, -50.95], [-5.4, -51.8], [-14, -51.7], [-22.4, -51.4]] },

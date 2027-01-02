@@ -37,12 +37,12 @@
 
   const create = ({ cast, bot, arm, acts, near, at, close, face, put, fresh, reach, toTable, h, TOP, hang, also }) => {
     const C = cast, { takes, calls, moves, sees, spot, KEY, is, his, k } = also.tools, G = [0, 0], DOWN = [0, 0.42];
-    const CHAIR = [0.25, 0.20, -3.02, PI * 205 / 180], SEAT = [0.06, 0.30]; // where it stands in Sunday's shop; how far forward PoWBoT sits in it, and how high
+    const CHAIR = [0.25, 0.20, -3.02, PI * 205 / 180], SEAT = [0.06, 0.47]; // where it stands in Sunday's shop; how far forward PoWBoT sits in it, and how high
     let place = null, job = "", t = 0, laid = [];
     const does = n => { job = n; t = 0; is("job"); }, stands = (c, x, z, turn = 0) => { const p = near(c, x, 0, z, turn); place = [p[0], p[2], p[4]]; return p; }, lays = (of, p, s) => { laid.push(of); return acts.lay(of, p, s); };
     const TRAY = h(0.200, 0.900, 0.330, [-0.10, 0.10, 0.99], [-0.15, 0.98, -0.05], "flat", 0.9); // up from under the counter
     const shows = (c, of, o = {}) => { const m = o.hand || "L", P = o.at || (o.how === "gives" ? "gives" : h(0.215, 1.185, 0.330, [-0.10, 0.97, 0.12], [-0.05, 0.12, 0.99])), K = (v, g) => ({ [m]: v, gaze: g }), F = o.from || "pocket"; acts.play(c, { stays: true, looks: true, rests: o.rests && { [m]: o.rests }, keys: [[0, K(F, DOWN)], [0.30, K(F, DOWN)], [1.0, K(P, o.gaze || G)]], things: [{ of, size: o.size, in: o.in, keys: [[0, ""], [typeof F === "string" ? 0.42 : 0, m]] }] }); return face(c, m); };
-    const LADLE = [3.61, -2.93, 5.91], TONGS = [3.30, -3.60, 5.00]; // in PoWBoT's fist (STIR and TONGS in js/people-bot-reach.js)
+    const LADLE = [3.567, -2.771, 6.886], TONGS = [3.323, -3.519, 6.181]; // in PoWBoT's fist (STIR and TONGS in js/people-bot-reach.js)
     const side = () => innerHeight > innerWidth ? 1 : -1; // on which side of a trader PoWBoT stands
     // PoWBoT with what he holds, and the face of whoever speaks.
     const both = (c, far = 2.75, x = 0.48) => { const s = side(); return { eye: sees(c, s * x * 0.35, 1.38, far), look: sees(c, s * x, 0.98, 0.25), tall: { eye: sees(c, s * 0.25, 1.5, far * 1.25), look: sees(c, s * 0.28, 0.90, 0.25) }, at: spot(c, s * 0.3, 0.3), key: KEY(c) }; };
@@ -64,7 +64,7 @@
         [/^Put the sack down there\. A little to the left/, () => { takes("sackCabbage", 0, -4.95, 0.1); does("sets"); return both(C.njeri, 2.9); }]
       ],
       vusi: [
-        [/^Turn the meat a little\. Now leave it alone/, () => { const c = C.vusi, p = stands(c, 1.45, -0.18, 0.30); takes("tongs", ...TONGS, 0.305, 0.375, 0, 1.25); arm.set("turns"); does("turns"); return { eye: sees(c, 0.55, 1.45, 2.75), look: sees(c, 1.15, 0.85, 0.15), tall: { eye: sees(c, 0.75, 1.6, 4.6), look: sees(c, 0.85, 0.85, 0.1) }, at: [p[0], p[2]], key: sees(c, 0.9, 2.2, 1.7) }; }],
+        [/^Turn the meat a little\. Now leave it alone/, () => { const c = C.vusi, p = stands(c, 1.45, -0.18, 0.30); takes("tongs", ...TONGS, -0.145, 0.400, 0, 1.25); arm.set("turns"); does("turns"); return { eye: sees(c, 0.55, 1.45, 2.75), look: sees(c, 1.15, 0.85, 0.15), tall: { eye: sees(c, 0.75, 1.6, 4.6), look: sees(c, 0.85, 0.85, 0.1) }, at: [p[0], p[2]], key: sees(c, 0.9, 2.2, 1.7) }; }],
         [/^Here is your pie\. Be careful/, () => shows(C.vusi, "pie", { how: "gives", from: TRAY, in: [0, 0.018, -0.03, 0, 0, 0] })]
       ],
       adjoa: [
@@ -74,7 +74,7 @@
         [/^Twenty-nine\. Kofi is sitting on a bowl/, () => { const c = C.adjoa, s = side(), x = s < 0 ? 1.05 : 1.15, z = 0.75, g = (dx, dz, y = 0) => { const q = near(c, x + dx, 0, z + dz); return [q[0], (c.home.y || 0) + y, q[2], 0, q[4], 0]; }; const p = calls("kofi", c, x, z, -0.6, 2.4); p.act = "sit"; p.seat = 0.17; p.step = 0; p.does = { t: 1e9, way: "legs" }; lays("bowlTurned", g(0, 0)); lays("bowlStack", g(-0.48, 0.10)); lays("bowlStack2", g(0.46, 0.06));
           return { eye: sees(c, x - 0.60, 1.25, 3.05), look: sees(c, x - 0.42, 0.78, 0.4), tall: { eye: sees(c, x - 0.3, 1.3, 3.6), look: sees(c, x - 0.45, 0.72, 0.4) }, at: spot(c, x, z), key: sees(c, x - 0.3, 2.0, 2.0) }; }],
         [/^This ladle was my grandmother's/, () => shows(C.adjoa, "ladle", { hand: "L", rests: h(0.255, 0.860, 0.200, [-0.10, -0.55, 0.83], [-0.98, -0.05, -0.15], "grip", 1), from: h(0.230, 0.930, 0.280, [-0.35, -0.25, 0.90], [-0.90, -0.20, -0.35], "grip", 1), at: h(0.250, 1.100, 0.350, [-0.42, -0.10, 0.90], [-0.90, 0.05, -0.40], "grip", 1) })],
-        [/^Take this ladle and stir the soup/, () => { if (side() > 0) return null; takes("ladle", ...LADLE, 0.351, 2.609, 0, 1); arm.set("stirs"); does("stirs"); const c = C.adjoa; return { eye: sees(c, -0.10, 1.60, 2.5), look: sees(c, -0.45, 0.90, 0.35), tall: { eye: sees(c, 0, 1.7, 3.2), look: sees(c, -0.45, 0.85, 0.35) }, at: spot(c, -0.4, 0.4), key: KEY(c) }; }]
+        [/^Take this ladle and stir the soup/, () => { if (side() > 0) return null; takes("ladle", ...LADLE, 0.750, 2.267, 0, 1); arm.set("stirs"); does("stirs"); const c = C.adjoa; return { eye: sees(c, -0.10, 1.60, 2.5), look: sees(c, -0.45, 0.90, 0.35), tall: { eye: sees(c, 0, 1.7, 3.2), look: sees(c, -0.45, 0.85, 0.35) }, at: spot(c, -0.4, 0.4), key: KEY(c) }; }]
       ],
       sunday: [
         [/Take this cloth, and polish your head in small circles/, () => { takes("clothPad", 2.72, -1.95, 7.55, 0, 0.35, PI / 2 - 0.25, 1.25); arm.set("rubs"); does("rubs"); return both(C.sunday, 2.5); }],

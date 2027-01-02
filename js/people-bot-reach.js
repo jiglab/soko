@@ -35,8 +35,8 @@
     const LIFT = aim("left", { cap: [2.05, -2.75, 5.9], dir: [0.45, -0.30, 0.84], palm: [0.3, -0.9, -0.2], along: [0.42, -0.30, 0.86], leave: [0.90, -0.42, 0.05] });
     // A fist round a ladle that stands in the pot beside him, and round tongs that point up: each thing goes across the palm, from the
     // little finger to the thumb, 1.15 beyond where the hand begins. js/acts-jobs.js lays them there and moves them along with the arm.
-    const STIR = aim("left", { cap: [3.70, -1.77, 5.76], dir: [-0.174, -0.938, 0.296], palm: [-0.861, 0, -0.506], along: [0.15, -0.50, 0.85], leave: [0.90, -0.30, 0.30] });
-    const TONGS = aim("left", { cap: [3.43, -2.50, 5.32], dir: [-0.11, -0.953, -0.28], palm: [-0.932, 0, 0.367], along: [0.20, -0.60, 0.77], leave: [0.90, -0.42, 0.05] });
+    const STIR = aim("left", { cap: [3.55, -1.90, 6.10], dir: [-0.100, -0.619, 0.779], palm: [-0.821, -0.390, -0.416], along: [0.34, -0.36, 0.87], leave: [0.90, -0.30, 0.30] });
+    const TONGS = aim("left", { cap: [3.45, -2.40, 5.95], dir: [-0.110, -0.973, 0.201], palm: [-0.916, 0.178, 0.359], along: [0.28, -0.50, 0.82], leave: [0.90, -0.42, 0.05] });
     // One hand on a broom; and both arms out to the sides, to be measured.
     const SWEEP = aim("left", { cap: [1.05, -3.30, 1.25], dir: [-0.35, -0.62, -0.70], palm: [-0.85, 0.10, 0.35], along: [-0.35, -0.88, -0.20], leave: [0.78, -0.50, -0.35] });
     const WIDE = Object.fromEntries([1, -1].map(m => [m > 0 ? "left" : "right", aim(m > 0 ? "left" : "right", { cap: [m * 4.55, -0.55, 3.05], dir: [m * 0.99, -0.10, 0.05], palm: [0, -0.20, -0.98], along: [m * 0.99, -0.10, 0.05], leave: [m * 0.97, 0.05, 0.10] })]));
@@ -72,7 +72,7 @@
       } else if (d === "waves then" && r) { const k = smooth(0, 0.5, t); wave(a, about(t + 0.45)); A.mix(b, HALF, a, k); o.set(b); }
       return wide;
     };
-    return { S, steer, chest, moved, aim, REST, SIZE: 1.2 / 11.3, set(does) { S.does = does; S.t = 0; bot.steer = does ? steer : null; }, update(dt) { if (S.does) S.t += dt; } };
+    return { S, steer, chest, moved, aim, REST, SIZE: bot.size, set(does) { S.does = does; S.t = 0; bot.steer = does ? steer : null; }, update(dt) { if (S.does) S.t += dt; } };
   };
   SK.botReach = { create };
 })();

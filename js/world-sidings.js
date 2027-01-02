@@ -14,13 +14,13 @@
     far(8.3, -65, 0, "stone-garden"), far(17.5, -65.1, 0, "steam-engine"), far(21.0, -69.8, E, "boda-stage", ["boda", -1.3, -2.5, 0, 20], ["boda", 0.1, -2.6, 0, 16, { "207,47,42": "#2f74c8", "232,86,74": "#5c9ae0" }]),
     far(34.3, -65.2, 0, "signal-cabin"),
     // Outside the west fence the goods go by lorry.
-    far(-37.4, -53.8, PI, "goods-shed", ["flat-sacks", -1.2, -1.4, 1.05, 10], ["drinks-crates", 0.6, -1.5, 1.05, 0], ["cement-sacks", 4.6, -1.3, 1.05, 80]),
+    far(56.5, -68.4, 0, "goods-shed", ["flat-sacks", -1.2, -1.4, 1.05, 10], ["drinks-crates", 0.6, -1.5, 1.05, 0], ["cement-sacks", 4.6, -1.3, 1.05, 80]),
     // The signals and the wires go along the line.
     far(11.4, -62.4, 0, "semaphore"), far(41.5, -62.4, PI, "semaphore"),
     ...[-43, -27, -11, 5, 21, 37].map(x => far(x, LINE, 0, "telegraph-pole")), far(53, LINE, 0, "telegraph-end"),
     // Shade: a big flame tree with a bench round it in the yard, others about, some of them only green.
-    near(32.8, -53.3, 0, 1.05, "flame-tree"), near(41.25, -50.3, 1, 0.3, "flame-tree-young", GREEN), near(-23.8, -49.3, 2, 0.3, "flame-tree-young", GREEN),
-    far(-29.0, -49.7, 2, ["flame-tree-young", 0, 0, 0, 0, GREEN]), far(7.6, -69.5, 2, "flame-tree"), far(40.2, -67.2, 1, ["flame-tree-young", 0, 0, 0, 0, GREEN]), far(-12.6, -65.6, 4, ["flame-tree-young", 0, 0, 0, 0, GREEN]), far(56.8, -51.4, 3, "flame-tree")
+    near(32.8, -53.3, 0, 1.05, "flame-tree"), near(41.25, -50.3, 1, 0.3, "flame-tree-young", GREEN),
+    far(-27.4, -46.6, 2, ["flame-tree-young", 0, 0, 0, 0, GREEN]), far(7.6, -69.5, 2, "flame-tree"), far(40.2, -67.2, 1, ["flame-tree-young", 0, 0, 0, 0, GREEN]), far(-12.6, -65.6, 4, ["flame-tree-young", 0, 0, 0, 0, GREEN]), far(56.8, -51.4, 3, "flame-tree")
   ];
   SK.sidings = { places };
 })();

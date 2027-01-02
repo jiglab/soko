@@ -13,7 +13,7 @@
   const HUB = { x: 46.2, z: 1.21, yaw: -PI / 2 }, CRATE = { x: 1.72, y: -0.14, up: 0.2585 };
   const at = (x, y) => { const s = Math.sin(HUB.yaw), c = Math.cos(HUB.yaw); return [HUB.x + x * c - y * s, HUB.z - x * s - y * c]; };
   // Juma beside it, half turned to whoever brings bottles; and how high the notes change hands.
-  const JUMA = { x: 2.88, y: -0.24, up: 0.10, yaw: Math.atan2(-0.66, -0.75) }, NOTE = 0.92, CLOSER = 0.19; // and how much nearer PoWBoT rolls for them
+  const JUMA = { x: 2.88, y: -0.24, up: 0.10, yaw: Math.atan2(-0.66, -0.75) }, NOTE = 0.80, CLOSER = 0.19; // and how much nearer PoWBoT rolls for them
   const SLOTS = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) if ((i * 7 + j * 5) % 3 === 0 || j === 0 && i < 4) SLOTS.push([CRATE.x + 0.095 * (i - 2.5), CRATE.y + 0.0975 * (j - 1.5)]);
 
   // Green, brown and clear, each with the label of a drink that nobody makes.

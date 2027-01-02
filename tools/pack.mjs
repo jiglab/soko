@@ -13,7 +13,7 @@ const hash = text => `'sha256-${createHash("sha256").update(text, "utf8").digest
 const swap = (html, from, to) => { const next = html.replace(from, () => to); if (next === html) throw new Error(`index.html: ${from} not found`); return next; };
 
 let html = read("index.html") + "\n";
-const tag = /^[ \t]*<script (?:defer )?src="([^"]+)"><\/script>\r?\n/gm;
+const tag = /^[ \t]*<script (?:defer |type="later" )?src="([^"?]+)(?:\?\d+)?"><\/script>\r?\n/gm;
 const sources = [...html.matchAll(tag)].map(m => m[1]);
 const css = `\n${read("style.css")}\n`;
 const js = `\n${sources.map(s => `// ---- ${s} ----\n${read(s)}`).join("\n\n").replace(/<\/script/gi, "<\\/script")}\n`;

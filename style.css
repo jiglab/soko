@@ -488,12 +488,16 @@ kbd { display: grid; place-items: center; min-width: 1.9em; height: 1.9em; paddi
 .bag .count { padding: 14px 18px; border: var(--line) solid var(--ink); background: var(--paper); }
 .notebook .sheet { background: repeating-linear-gradient(transparent 0 29px, rgba(15, 143, 136, .22) 29px 31px) 0 8px local, var(--white); margin: 0 4px 5px 3px; }
 .count { margin-bottom: 14px; font-weight: 700; }
-/* Cards close up under one another: each takes as many of these fine rows as it is tall (`closeUp` in js/ui.js). */
+/* Cards close up under one another in real columns (`closeUp` in js/ui.js), so the page itself keeps them apart, however tall they get. */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; align-items: start; }
-.cards.close { grid-auto-flow: row dense; grid-auto-rows: 2px; row-gap: 0; }
+.cards.close { display: flex; }
+.cards .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
 .cards article { position: relative; padding: 13px 16px 15px; border: var(--line) solid var(--ink); background: var(--paper); box-shadow: 5px 5px 0 var(--ink); }
+/* All of them lie a little askew: letters that lie dead straight are drawn heavier than the others. */
+.cards article { rotate: .2deg; }
 .cards article:nth-child(3n + 1) { rotate: -.5deg; }
-.cards article:nth-child(3n + 2) { rotate: .45deg; }
+.cards article:nth-child(3n + 2), .cards .col:nth-child(even) article:nth-child(3n + 1) { rotate: .45deg; }
+.cards .col:nth-child(even) article:nth-child(3n + 2) { rotate: -.5deg; }
 /* Not read yet: a label stuck over the corner. */
 .fresh { position: absolute; z-index: 1; right: 10px; top: -13px; padding: .12em .7em .16em; border: 2.5px solid var(--ink); background: var(--red); color: #fff; font-weight: 800; font-size: .88rem; rotate: 3deg; transition: opacity .3s, scale .3s; }
 .fresh.gone { opacity: 0; scale: .7; }
